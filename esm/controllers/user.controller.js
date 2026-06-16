@@ -1,6 +1,6 @@
-import * as userRepository from '../repositories/user.repository.js';
-import { count } from '../state/request-counter.js';
-import { initPermissions } from '../services/user.service.js';
+import * as userRepository from "../repositories/user.repository.js";
+import { count } from "../state/request-counter.js";
+import { initPermissions } from "../services/user.service.js";
 
 initPermissions();
 
@@ -16,11 +16,11 @@ const getUserById = async (request, reply) => {
   const { id } = request.params;
   const user = await userRepository.findById(id);
   if (!user) {
-    return reply.status(404).send({ error: 'User not found' });
+    return reply.status(404).send({ error: "User not found" });
   }
   return { user };
 };
 
 export default {
-  getUserById
+  getUserById,
 };
