@@ -24,6 +24,9 @@
     "#transforms/*": "./src/transforms/*"
   },
   "scripts": {
+    "db:init": "node db/init.js",
+    "seed": "node src/scripts/seed.js",
+    "seed:force": "node src/scripts/seed.js --force",
     "start": "node src/server.js",
     "external": "json-server db.json --port 3001",
     "dev": "nodemon src/server.js",
@@ -33,7 +36,6 @@
     "format:check": "prettier --check \"src/**/*.js\"",
     "check": "npm run lint && npm run format:check",
     "predev": "npm run check",
-    "seed": "node src/scripts/seed.js",
     "migrate": "node src/migrations/migrate.js"
   },
   "dependencies": {
@@ -50,7 +52,9 @@
     "csv-parse": "^5.6.0",
     "csv-stringify": "^6.7.0",
     "fastify": "^4.28.1",
-    "fastify-plugin": "^4.5.1"
+    "fastify-plugin": "^4.5.1",
+    "mongoose": "^9.6.1",
+    "mysql2": "^3.22.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
